@@ -2631,7 +2631,7 @@ export const FRAMEWORK_CHART_SPECS = [
     series: [
       { key: 'torque', tier: 'primary', label: 'Torque', pts: p5Cycle.torque },
       { key: 'ballast', tier: 'secondary', label: 'Ballast', pts: p5Cycle.ballast, labelDy: -2 },
-      { key: 'hype', tier: 'stress', pts: p5Cycle.hype },
+      { key: 'hype', tier: 'hype', pts: p5Cycle.hype },
       { key: 'bitcoin', tier: 'tertiary', label: 'Bitcoin · Part 3', pts: p5Cycle.bitcoin, labelDy: 2 },
     ],
     primaryKey: 'torque',
@@ -2644,7 +2644,7 @@ export const FRAMEWORK_CHART_SPECS = [
       { id: 'bitcoin', kind: 'series', seriesKey: 'bitcoin', label: 'Bitcoin', name: 'Bitcoin · separately governed', why: 'The backbone runs on Part 3’s rules. It is not a posture, it sits outside rotation and the concentration limits, and it takes its own drawdowns: about 75 percent here, deeper than Torque’s. It is drawn on a lower register only to keep it visually separate.', claim: 'The backbone is never rotation capital.', concept: 'Bitcoin backbone', link: '/part-3-bitcoin-convexity-backbone#backbone' },
     ],
     mobileTapTargets: ['torque', 'ballast', 'deploy', 'hype', 'stop', 'bitcoin'],
-    implementationNotes: 'Single-layout behavioral-signature plot (replaced the postureSystem block diagram, owner review 2026-07-13). Four p5Cycle paths through one stylized cycle: Torque (primary) peak-to-trough ≈−59% inside the stated 50–70% band; Ballast (secondary) near-flat with the trough enso marking the rotation moment; Hype (stress tier) spikes to +150% and ends at an ink dot at breakeven (1.0): the ladder sold at +50% and +100% and raised the last stop to entry, so no documented stop fires anywhere else on this path; Bitcoin (tertiary dashed) on a lower register falling ≈−75% peak to trough, deeper than Torque (register rule: a Bitcoin stress path falls 50% or more and never shallower than Torque). The Hype label sits left of and below its dot to clear the Ballast and Torque lines, and the backbone note sits right of the deploy label. Stress phase carries the pressure-field band. Pure PlotSvg reuse, no engine changes.',
+    implementationNotes: 'Single-layout behavioral-signature plot (replaced the postureSystem block diagram, owner review 2026-07-13). Four p5Cycle paths through one stylized cycle: Torque (primary) peak-to-trough ≈−59% inside the stated 50–70% band; Ballast (secondary) near-flat with the trough enso marking the rotation moment; Hype (its own teal) spikes to +150% and ends at an ink dot at breakeven (1.0): the ladder sold at +50% and +100% and raised the last stop to entry, so no documented stop fires anywhere else on this path; Bitcoin (tertiary dashed) on a lower register falling ≈−75% peak to trough, deeper than Torque (register rule: a Bitcoin stress path falls 50% or more and never shallower than Torque). The Hype label sits left of and below its dot to clear the Ballast and Torque lines, and the backbone note sits right of the deploy label. Stress phase carries the pressure-field band. Pure PlotSvg reuse, no engine changes.',
   },
 
   {
@@ -2741,7 +2741,7 @@ export const FRAMEWORK_CHART_SPECS = [
           { id: 'b-core', from: 5, to: 8, tier: 'primary', valueLabel: '70+ · 5–8%' },
         ] },
         { id: 'hype', label: 'Hype', sub: 'disciplined speculation', capNote: 'CIS ≥50 · aggregate ≤10%', cap: { id: 'cap-hype', v: 5, label: 'hard max 5%' }, steps: [
-          { id: 'h-band', from: 2, to: 5, tier: 'stress', valueLabel: '2–5%' },
+          { id: 'h-band', from: 2, to: 5, tier: 'hype', valueLabel: '2–5%' },
         ] },
       ],
       rules: [

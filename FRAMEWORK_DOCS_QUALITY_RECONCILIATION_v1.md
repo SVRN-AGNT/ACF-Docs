@@ -127,7 +127,7 @@ Corrections applied to the docs: P6 weekly momentum gates (P6-6), Framework Fit 
 3. **Dead diagnostic:** `failureDiagnostics.detectWrapperInefficiency` filters on the retired `taxArchitecture` category and can never emit (`failureDiagnostics.js:194-196`). Docs already describe wrapper leakage correctly (bills through Allocation).
 4. **15% minimum Ballast reserve + single-Ballast 10%:** spec/doctrine values with no engine enforcement (reserve is conviction-density-driven, `convictionDensityEngine.js:390-437`). The docs state them as doctrine, not as live behavior — decide whether the engine should enforce them or the spec should note they are practitioner-executed.
 5. **18% override path** is live only in the ETF portfolio-level validator (`part5AllocationBands.js:303-310,346`); the general validator flags >15% CRITICAL with no override lane. Per review round 1 the book now states only the spec rule (15% default · documented override · 18% absolute) with no CIS-80 condition anywhere; whether to adopt CIS-80 as universal governance and wire it beyond the ETF route is an owner call.
-6. **App-side hype color registers** still diverge from the docs' declared pink (pre-existing note from the July audit; unchanged).
+6. **App-side hype color registers** still diverge from the docs' declared pink (pre-existing note from the July audit; unchanged). *Resolved 2026-12-31: owner ruled Hype teal, `#3F9FAB`; the docs now match the app's schema value.*
 
 ## 9. Verification record
 

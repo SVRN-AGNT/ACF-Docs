@@ -257,6 +257,12 @@ schema-teal + tag-purple hype registers now diverge from the declared pink canon
 
 ---
 
+**Superseded (owner ruling 2026-12-31): Hype is teal, never pink.** The app's schema value
+`#3F9FAB` stands and the docs now carry it: `--posture-hype` for fills and marks in both themes,
+`--posture-hype-fg` for type (`#0f7580` on paper, the same hue darkened to clear 4.5:1;
+`#3F9FAB` on dark). The two exhibits that draw Hype as itself (P5-01, P5-04) use the chart
+palette's `postureHype`, not the generic stress rose. The pink values above are history.
+
 ## 9. Addendum (2026-07-26, quality reconciliation): signal-count correction
 
 §6.1's momentum row ("6 of 9 signals live") was stale at the time of the reconciliation

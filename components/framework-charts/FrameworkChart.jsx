@@ -68,6 +68,7 @@ function tierColor(tier, pal, accent) {
     case 'tertiary': return pal.tierTertiary;
     case 'reference': return pal.tierReference;
     case 'stress': return pal.bandStress;
+    case 'hype': return pal.postureHype;
     default: return pal.tierSecondary;
   }
 }
@@ -470,7 +471,7 @@ function PlotSvg({
       const w = (s.tier === 'primary' ? 1.3 : s.tier === 'secondary' ? 0.74 : 1) * 0.85;
       out.series[s.key] = {
         s, px, end: px[px.length - 1], isStroke,
-        d: isStroke ? Brush.smoothOpen(px) : Brush.brushLine(px, { seed: 21 + s.key.length * 9, weight: w, intensity: s.tier === 'primary' || s.tier === 'stress' ? 0.85 : 0.7 }),
+        d: isStroke ? Brush.smoothOpen(px) : Brush.brushLine(px, { seed: 21 + s.key.length * 9, weight: w, intensity: s.tier === 'primary' || s.tier === 'stress' || s.tier === 'hype' ? 0.85 : 0.7 }),
         center: Brush.smoothOpen(px),
       };
     });
@@ -641,7 +642,7 @@ function PlotSvg({
               <g key={`sec${s.key}`} style={{ opacity: dimOf(s.key), transition: trans('opacity') }}>
                 {g.isStroke
                   ? <path d={g.d} fill="none" stroke={tierColor(s.tier, pal, accent)} strokeWidth="1.1" strokeDasharray={s.tier === 'tertiary' ? '5 5' : '0'} strokeLinecap="round" opacity="0.7" />
-                  : <path d={g.d} fill={tierColor(s.tier, pal, accent)} opacity={s.tier === 'stress' ? 0.9 : 0.82} />}
+                  : <path d={g.d} fill={s.tier === 'hype' ? pal.postureHypeLine : tierColor(s.tier, pal, accent)} opacity={s.tier === 'hype' ? 1 : s.tier === 'stress' ? 0.9 : 0.82} />}
               </g>
             );
           })}
