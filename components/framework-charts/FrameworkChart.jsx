@@ -642,7 +642,7 @@ function PlotSvg({
               <g key={`sec${s.key}`} style={{ opacity: dimOf(s.key), transition: trans('opacity') }}>
                 {g.isStroke
                   ? <path d={g.d} fill="none" stroke={tierColor(s.tier, pal, accent)} strokeWidth="1.1" strokeDasharray={s.tier === 'tertiary' ? '5 5' : '0'} strokeLinecap="round" opacity="0.7" />
-                  : <path d={g.d} fill={tierColor(s.tier, pal, accent)} opacity={s.tier === 'hype' ? 1 : s.tier === 'stress' ? 0.9 : 0.82} />}
+                  : <path d={g.d} fill={s.tier === 'hype' ? pal.postureHypeLine : tierColor(s.tier, pal, accent)} opacity={s.tier === 'hype' ? 1 : s.tier === 'stress' ? 0.9 : 0.82} />}
               </g>
             );
           })}
