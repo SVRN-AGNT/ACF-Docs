@@ -263,6 +263,11 @@ schema-teal + tag-purple hype registers now diverge from the declared pink canon
 `#3F9FAB` on dark). The two exhibits that draw Hype as itself (P5-01, P5-04) use the chart
 palette's `postureHype`, not the generic stress rose. The pink values above are history.
 
+**Owner ruling 2026-12-31: Torque is blue in the charts too,** the blue its card already had
+(`--posture-torque-fg`, `#2f5e96` light, `#6B9AD4` dark), as `postureTorque` in the chart palette.
+P5-01 is the only exhibit that draws Torque as itself. In P5-04 the green band is the 70+ score
+band, shared with Ballast, so it stays the framework green.
+
 ## 9. Addendum (2026-07-26, quality reconciliation): signal-count correction
 
 §6.1's momentum row ("6 of 9 signals live") was stale at the time of the reconciliation
