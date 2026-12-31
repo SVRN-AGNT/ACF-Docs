@@ -2627,7 +2627,7 @@ export const FRAMEWORK_CHART_SPECS = [
       { id: 'deploy', type: 'enso', x: 6.1, y: 0.86, r: 11, label: 'Ballast deploys here', labelAnchor: 'start', labelDy: 26 },
       { id: 'stop', type: 'dot', x: 4.85, y: 1, r: 4.5, label: 'Hype · stopped at breakeven', labelAnchor: 'end', labelDy: 20 },
     ],
-    notes: [{ x: 8.75, y: 0.72, text: 'backbone · never rotation capital', anchor: 'middle' }],
+    notes: [{ x: 8.75, y: 0.72, text: 'backbone · never rotation capital', anchor: 'middle', phone: { x: 8.12, y: 0.13, anchor: 'start' } }],
     series: [
       { key: 'torque', tier: 'torque', label: 'Torque', pts: p5Cycle.torque },
       { key: 'ballast', tier: 'secondary', label: 'Ballast', pts: p5Cycle.ballast, labelDy: -2 },

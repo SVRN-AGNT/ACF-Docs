@@ -517,10 +517,10 @@ function PlotSvg({
     });
     (panel.levels || []).forEach((lv) => { out.levels.push({ lv, yPx: y(lv.y), d: Brush.brushSegment(pad.l, y(lv.y), width - pad.r, y(lv.y), { seed: 67, weight: 0.6, intensity: 0.85, waver: 0.5 }) }); });
     (panel.guides || []).forEach((gd) => { out.guides.push({ gd, yPx: y(gd.y) }); });
-    (panel.notes || []).forEach((nt) => { out.notes.push({ nt, x: x(nt.x), y: y(nt.y) }); });
+    (panel.notes || []).forEach((n0) => { const nt = coarse && n0.phone ? { ...n0, ...n0.phone } : n0; out.notes.push({ nt, x: x(nt.x), y: y(nt.y) }); });   // `phone` re-seats a note where the larger phone type would run into a line's name
     return out;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [panel, width, height, dom.xMin, dom.xMax, dom.yMin, dom.yMax]);
+  }, [panel, width, height, dom.xMin, dom.xMax, dom.yMin, dom.yMax, coarse]);
 
   const anchorOf = useCallback((a) => {
     if (!a) return null;

@@ -55,3 +55,10 @@ test('the floating menu button leaves while it is over a chart, and a keyboard c
   assert.match(core, /classList\.toggle\('is-yielding'/);
   assert.match(read('public/site-b/reading-system.css'), /\.drawer-toggle\.is-yielding:not\(:focus-visible\) \{\s*opacity: 0;/);
 });
+
+test('on a phone the backbone note sits under the Bitcoin line, clear of its name', () => {
+  const [note] = spec('p5-operating-system').notes;
+  const btc = spec('p5-operating-system').series.find((s) => s.key === 'bitcoin').pts;
+  for (const p of btc.filter((q) => q.x >= note.phone.x)) assert.ok(p.y - note.phone.y > 0.12, `line at x=${p.x} meets the note`);
+  assert.match(BUNDLE, /phone:\{x:8\.12,y:\.13,anchor:"start"\}/);
+});
