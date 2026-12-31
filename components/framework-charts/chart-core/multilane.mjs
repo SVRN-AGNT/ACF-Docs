@@ -32,7 +32,7 @@
  * @property {number} value          share of `total` this segment occupies (finite, >= 0)
  * @property {string} label
  * @property {string} [key]          shared semantic key (may repeat across lanes; the compare key lives here)
- * @property {string} [tier]         semantic tier (primary·secondary·tertiary·reference·stress) — the renderer maps it to a colour
+ * @property {string} [tier]         semantic tier (primary·secondary·tertiary·reference·stress·hype) — the renderer maps it to a colour
  * @property {string} [valueLabel]   override the printed value (else Math.round(value))
  *
  * @typedef {Object} MultiLaneDeferred

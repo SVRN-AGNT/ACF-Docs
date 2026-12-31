@@ -5077,7 +5077,7 @@ a.dc-card[data-part="6"]:focus-visible .art-cell-lit,
 }
 .di-posture[data-posture="torque"]  { --di-posture-c: var(--posture-torque-fg); }
 .di-posture[data-posture="ballast"] { --di-posture-c: var(--posture-ballast-fg); }
-.di-posture[data-posture="hype"]    { --di-posture-c: var(--posture-hype-fg); }
+.di-posture[data-posture="hype"]    { --di-posture-c: var(--posture-hype); }
 .di-posture[data-posture="bitcoin"] { --di-posture-c: var(--posture-bitcoin-fg); }
 .di-posture[data-posture="cash"]    { --di-posture-c: var(--posture-cash-fg); }
 
@@ -5125,7 +5125,7 @@ a.dc-card[data-part="6"]:focus-visible .art-cell-lit,
 }
 .di-alloc-seg[data-posture="torque"]  { --di-posture-c: var(--posture-torque-fg); }
 .di-alloc-seg[data-posture="ballast"] { --di-posture-c: var(--posture-ballast-fg); }
-.di-alloc-seg[data-posture="hype"]    { --di-posture-c: var(--posture-hype-fg); }
+.di-alloc-seg[data-posture="hype"]    { --di-posture-c: var(--posture-hype); }
 .di-alloc-seg[data-posture="bitcoin"] { --di-posture-c: var(--posture-bitcoin-fg); }
 /* the key row carries every label — the bar itself stays strictly proportional */
 .di-alloc-key { display: flex; flex-wrap: wrap; gap: 0.35rem 1.3rem; margin: 0 0 var(--space-4, 1.4rem); }
@@ -5190,7 +5190,7 @@ a.dc-card[data-part="6"]:focus-visible .art-cell-lit,
 .posture-card-name {
   font-family: var(--font-serif); font-size: var(--text-xl);
   font-weight: var(--weight-medium, 500); line-height: 1.1;
-  color: var(--pi-c, var(--ink));
+  color: var(--pi-ink, var(--pi-c, var(--ink)));
 }
 .posture-card-role {
   font-family: var(--font-mono); font-size: 0.68rem; font-weight: 600;
@@ -5234,7 +5234,7 @@ a.dc-card[data-part="6"]:focus-visible .art-cell-lit,
 .posture-hero-chip {
   font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
   letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--pi-c, var(--ink));
+  color: var(--pi-ink, var(--pi-c, var(--ink)));
   white-space: nowrap;
 }
 .ph-stat {
@@ -5248,10 +5248,12 @@ a.dc-card[data-part="6"]:focus-visible .art-cell-lit,
   letter-spacing: 0.02em; color: var(--ink-body);
 }
 
-/* the shared posture-color hook (same tokens as the data-ink register) */
+/* the shared posture-color hook (same tokens as the data-ink register).
+   --pi-c paints marks; --pi-ink paints type, and only Hype needs the two to
+   differ: its teal is too pale to read as small text on paper. */
 .posture-card[data-posture="torque"],  .posture-hero[data-posture="torque"]  { --pi-c: var(--posture-torque-fg); }
 .posture-card[data-posture="ballast"], .posture-hero[data-posture="ballast"] { --pi-c: var(--posture-ballast-fg); }
-.posture-card[data-posture="hype"],    .posture-hero[data-posture="hype"]    { --pi-c: var(--posture-hype-fg); }
+.posture-card[data-posture="hype"],    .posture-hero[data-posture="hype"]    { --pi-c: var(--posture-hype); --pi-ink: var(--posture-hype-fg); }
 .posture-card[data-posture="bitcoin"], .posture-hero[data-posture="bitcoin"] { --pi-c: var(--posture-bitcoin-fg); }
 
 /* ---- Posture rails — the allocation spine (Part 5 trio) --------------------
@@ -5309,7 +5311,7 @@ a.dc-card[data-part="6"]:focus-visible .art-cell-lit,
 /* The scale's ends are drawn from CSS, never text nodes: sync-counts.mjs derives
    the reading time from the page's words, and a decoration is not one of them. */
 .pc-end { left: 18px; font-family: var(--font-mono); font-size: 0.5rem; font-weight: 600; letter-spacing: .08em;
-  color: color-mix(in oklab, currentColor 55%, transparent); }
+  color: color-mix(in oklab, var(--pi-ink, currentColor) 55%, transparent); }
 .pc-end--top { top: 8px; }
 .pc-end--bot { bottom: 8px; }
 .pc-end--top::before { content: '100'; }
@@ -5343,6 +5345,7 @@ a.dc-card[data-part="6"]:focus-visible .art-cell-lit,
 /* The bar's word stands upright in the gutter, rising from the bar along its right
    end — never in the text column, which starts 32px in and now runs over the belt. */
 .pc-cap::after { content: 'cap'; position: absolute; right: 0; bottom: 4px; writing-mode: vertical-rl; transform: rotate(180deg); line-height: 1;
+  color: var(--pi-ink, currentColor);
   font-family: var(--font-mono); font-size: .5rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
 .pc-ghost { left: 13px; width: 1px; bottom: calc(var(--pc-top) + var(--cap) * var(--pc-run) / 100 + 2px); height: calc(22 * var(--pc-run) / 100);
   background: repeating-linear-gradient(to top, currentColor 0 3px, transparent 3px 7px);
