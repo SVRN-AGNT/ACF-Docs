@@ -49,7 +49,7 @@ test('both exhibits that draw Hype use it, in the source and in the built bundle
   assert.equal(PALETTES.light.postureHypeLine.toLowerCase(), values('posture-hype-fg')[0], 'the thin line on paper takes the darker shade');
   assert.match(BUNDLE, /bandStressText:"#D29C92",postureHype:"#3F9FAB",postureHypeLine:"#3F9FAB"/);
   assert.match(BUNDLE, /bandStressText:"#834A41",postureHype:"#3F9FAB",postureHypeLine:"#0F7580"/);
-  assert.match(BUNDLE, /tier==="hype"\?\w+\.postureHypeLine:/);
+  assert.match(BUNDLE, /==="hype"\?\w+\.postureHypeLine:/);
   const specs = read('components/framework-charts/chart-specs.mjs');
   assert.match(specs, /key: 'hype', tier: 'hype'/);
   assert.match(specs, /id: 'h-band', from: 2, to: 5, tier: 'hype'/);

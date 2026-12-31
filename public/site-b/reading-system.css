@@ -944,6 +944,10 @@ body {
   position: relative;
   max-width: var(--measure);
   width: 100%;
+  /* on a phone the field runs to both screen edges, and each falling light is
+     wider than its line: without this pixel the last one hangs past the edge
+     and the whole page slides sideways by it */
+  padding-inline: 1px;
   margin: var(--space-16) auto;
   display: flex;
   justify-content: space-between;
@@ -3244,6 +3248,15 @@ html:not([data-pointer="coarse"]) a.side-part:hover, a.side-part:focus-visible {
   .drawer-toggle.is-faded:hover {
     opacity: 1;
     pointer-events: auto;
+  }
+  /* Over a chart card the button leaves altogether (JS toggles .is-yielding), so
+     it never sits on the card's title or its "Tap to explore". Only a keyboard
+     brings it back there: closing the drawer by touch returns focus to the
+     button, and that focus must not park it on the chart. */
+  .drawer-toggle.is-yielding:not(:focus-visible) {
+    opacity: 0;                       /* still in the tab order, so a keyboard can summon it */
+    pointer-events: none;
+    transition: opacity 160ms var(--ease-standard);
   }
   .sidebar {
     position: fixed;

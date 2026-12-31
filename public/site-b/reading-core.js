@@ -797,16 +797,37 @@
    * actually scrolling the fixed toggle fades to a ghost (and stops eating
    * taps); ~600ms after the last scroll tick it softly re-enters. The button
    * never unmounts and keyboard focus always restores it, so accessibility
-   * is untouched. Never fades while the drawer is open.                       */
+   * is untouched. Never fades while the drawer is open.
+   *
+   * Coming back is right over prose, wrong over a chart: a chart card carries
+   * its title on the left and its "Tap to explore" on the right, so the button
+   * lands on one or the other wherever the page (or the app's frame) puts it.
+   * While its box meets a chart card it stays away altogether, and it returns
+   * as soon as the card has scrolled clear.                                   */
   function hamburgerFade() {
     var toggle = document.querySelector('.drawer-toggle');
     if (!toggle) return;
     var restoreTimer = null;
     var lastY = window.pageYOffset;
+    var charts = document.querySelectorAll('[data-fc-chart]');
+    var YIELD_GAP = 8;                                               // px of clear air around the button
+    function overChart() {
+      var b = toggle.getBoundingClientRect();
+      if (!b.width) return false;                                    // desktop: no floating button
+      for (var i = 0; i < charts.length; i++) {
+        var r = charts[i].getBoundingClientRect();
+        if (r.top < b.bottom + YIELD_GAP && r.bottom > b.top - YIELD_GAP && r.left < b.right && r.right > b.left) return true;
+      }
+      return false;
+    }
+    function yieldToCharts() {
+      toggle.classList.toggle('is-yielding', toggle.getAttribute('aria-expanded') !== 'true' && overChart());
+    }
     function onScroll() {
       var y = window.pageYOffset;
       var dy = y - lastY;
       lastY = y;
+      yieldToCharts();
       if (toggle.getAttribute('aria-expanded') === 'true') return;   // drawer open — stay solid
       if (Math.abs(dy) > 1) toggle.classList.add('is-faded');        // filter spurious ticks
       if (restoreTimer) clearTimeout(restoreTimer);
@@ -816,6 +837,10 @@
       }, 600);
     }
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', yieldToCharts, { passive: true });
+    // charts above the fold line up only once they have mounted and the fonts are in
+    window.addEventListener('load', yieldToCharts);
+    yieldToCharts();
     // opening the drawer always restores the button immediately
     toggle.addEventListener('click', function () { toggle.classList.remove('is-faded'); });
   }

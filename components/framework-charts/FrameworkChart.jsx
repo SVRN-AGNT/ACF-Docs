@@ -69,9 +69,19 @@ function tierColor(tier, pal, accent) {
     case 'reference': return pal.tierReference;
     case 'stress': return pal.bandStress;
     case 'hype': return pal.postureHype;
+    case 'torque': return pal.postureTorque;
     default: return pal.tierSecondary;
   }
 }
+// A plotted line's own ink. Type and thin lines share it, so a series label always
+// matches its line; Hype alone needs a darker shade than its fill on paper.
+function lineColor(tier, pal, accent) {
+  return tier === 'hype' ? pal.postureHypeLine : tierColor(tier, pal, accent);
+}
+// The line a plot leads with: drawn last, heaviest, labelled largest. Torque leads its
+// exhibit in its own blue, a touch heavier still, because Hype's teal runs beside it
+// and at phone size the two must part at a glance; everywhere else the lead is the framework green.
+function leads(s) { return s.tier === 'primary' || s.tier === 'torque'; }
 function areaPath(topPx, botPx) {
   if (!topPx.length) return '';
   return 'M' + topPx.map((p) => `${p.x.toFixed(2)} ${p.y.toFixed(2)}`).join(' L')
@@ -461,17 +471,17 @@ function PlotSvg({
 
   const seriesByKey = {};
   (panel.series || []).forEach((s) => { seriesByKey[s.key] = s; });
-  const primary = (panel.series || []).find((s) => s.tier === 'primary') || panel.series[0];
+  const primary = (panel.series || []).find(leads) || panel.series[0];
 
   const geom = useMemo(() => {
     const out = { series: {}, bands: [], areas: [], markers: [], levels: [], guides: [], notes: [] };
     (panel.series || []).forEach((s) => {
       const px = s.pts.map((p) => ({ x: x(p.x), y: y(p.y) }));
       const isStroke = s.tier === 'tertiary' || s.tier === 'reference';
-      const w = (s.tier === 'primary' ? 1.3 : s.tier === 'secondary' ? 0.74 : 1) * 0.85;
+      const w = (s.tier === 'torque' ? 2 : leads(s) ? 1.3 : s.tier === 'secondary' ? 0.74 : 1) * 0.85;
       out.series[s.key] = {
         s, px, end: px[px.length - 1], isStroke,
-        d: isStroke ? Brush.smoothOpen(px) : Brush.brushLine(px, { seed: 21 + s.key.length * 9, weight: w, intensity: s.tier === 'primary' || s.tier === 'stress' || s.tier === 'hype' ? 0.85 : 0.7 }),
+        d: isStroke ? Brush.smoothOpen(px) : Brush.brushLine(px, { seed: 21 + s.key.length * 9, weight: w, intensity: leads(s) || s.tier === 'stress' || s.tier === 'hype' ? 0.85 : 0.7 }),
         center: Brush.smoothOpen(px),
       };
     });
@@ -636,22 +646,22 @@ function PlotSvg({
             const op = ar.a.opacity != null ? ar.a.opacity : ar.a.kind === 'under' ? 0.10 : ar.a.kind === 'peak' ? 0.10 : ar.a.kind === 'edge' ? 0.13 : 0.09;
             return <path key={`ar${i}`} d={ar.d} fill={c} opacity={op} />;
           })}
-          {(panel.series || []).filter((s) => s.tier !== 'primary' && !s.hidden).map((s) => {
+          {(panel.series || []).filter((s) => !leads(s) && !s.hidden).map((s) => {
             const g = geom.series[s.key];
             return (
               <g key={`sec${s.key}`} style={{ opacity: dimOf(s.key), transition: trans('opacity') }}>
                 {g.isStroke
                   ? <path d={g.d} fill="none" stroke={tierColor(s.tier, pal, accent)} strokeWidth="1.1" strokeDasharray={s.tier === 'tertiary' ? '5 5' : '0'} strokeLinecap="round" opacity="0.7" />
-                  : <path d={g.d} fill={s.tier === 'hype' ? pal.postureHypeLine : tierColor(s.tier, pal, accent)} opacity={s.tier === 'hype' ? 1 : s.tier === 'stress' ? 0.9 : 0.82} />}
+                  : <path d={g.d} fill={lineColor(s.tier, pal, accent)} opacity={s.tier === 'hype' ? 1 : s.tier === 'stress' ? 0.9 : 0.82} />}
               </g>
             );
           })}
-          {(panel.series || []).filter((s) => s.tier === 'primary' && !s.hidden).map((s) => {
+          {(panel.series || []).filter((s) => leads(s) && !s.hidden).map((s) => {
             const g = geom.series[s.key];
             return (
               <g key={`pri${s.key}`} style={{ opacity: dimOf(s.key), transition: trans('opacity') }}>
-                <path d={g.d} fill={accent} />
-                {focusId === s.key && <path d={g.center} fill="none" stroke={accent} strokeWidth="1" opacity="0.9" />}
+                <path d={g.d} fill={lineColor(s.tier, pal, accent)} />
+                {focusId === s.key && <path d={g.center} fill="none" stroke={lineColor(s.tier, pal, accent)} strokeWidth="1" opacity="0.9" />}
               </g>
             );
           })}
@@ -666,8 +676,8 @@ function PlotSvg({
           </g>
         ))}
 
-        {/* leader lines for upper-left enso callouts */}
-        {geom.markers.map((m, i) => (m.m.label && m.m.labelAnchor === 'end') ? <line key={`ld${i}`} x1={m.cx - (m.m.r || 13) - 4} y1={m.cy - (m.m.r || 13) - 2} x2={m.cx - (m.m.r || 13) - 16} y2={m.cy - (m.m.r || 13) - 10} stroke={pal.text4} strokeWidth="0.75" opacity={entered ? 0.55 : 0} style={{ transition: trans('opacity', 400) }} /> : null)}
+        {/* leader lines for upper-left enso callouts; none on a phone, where the labels they point to are withheld */}
+        {!coarse && geom.markers.map((m, i) => (m.m.label && m.m.labelAnchor === 'end') ? <line key={`ld${i}`} x1={m.cx - (m.m.r || 13) - 4} y1={m.cy - (m.m.r || 13) - 2} x2={m.cx - (m.m.r || 13) - 16} y2={m.cy - (m.m.r || 13) - 10} stroke={pal.text4} strokeWidth="0.75" opacity={entered ? 0.55 : 0} style={{ transition: trans('opacity', 400) }} /> : null)}
 
         {/* text labels — appear after the object they describe exists */}
         {!coarse && geom.bands.map((bg, i) => bg.b.label ? <text key={`bl${i}`} x={bg.b.labelAnchor === 'peak' ? (bg.field ? bg.field.peakX : bg.xc) : bg.x0 + 10} y={pad.t + 14} textAnchor={bg.b.labelAnchor === 'peak' ? 'middle' : 'start'} style={{ ...halo(pal, FS.band, bg.field ? pal.bandStressText : pal.bandRegimeText), ...fadeAt(bg.xc, TM.fast) }}>{bg.b.label}</text> : null)}
@@ -681,9 +691,14 @@ function PlotSvg({
         })}
         {(panel.series || []).map((s) => {
           const g = geom.series[s.key];
-          const c = s.tier === 'primary' ? accent : tierColor(s.tier, pal, accent);
-          return s.label && !s.hidden ? <text key={`el${s.key}`} x={g.end.x + 9} y={g.end.y + 3.5 + (s.labelDy || 0)} style={{ ...haloSans(pal, s.tier === 'primary' ? FS.endP : FS.endS, c, s.tier === 'primary' ? 600 : 500), opacity: entered ? dimOf(s.key) : 0, transition: reduce ? 'opacity 300ms ease' : `opacity ${TM.fast}ms ${EASE} ${Math.round(MA + TM.path * xFrac(g.end.x))}ms` }}>{s.label}</text> : null;
+          const c = lineColor(s.tier, pal, accent);
+          return s.label && !s.hidden ? <text key={`el${s.key}`} x={g.end.x + 9} y={g.end.y + 3.5 + (s.labelDy || 0)} style={{ ...haloSans(pal, leads(s) ? FS.endP : FS.endS, c, leads(s) ? 600 : 500), opacity: entered ? dimOf(s.key) : 0, transition: reduce ? 'opacity 300ms ease' : `opacity ${TM.fast}ms ${EASE} ${Math.round(MA + TM.path * xFrac(g.end.x))}ms` }}>{s.label}</text> : null;
         })}
+        {/* phone: marker labels are withheld at this scale, so a line named only by its
+            marker carries a short name of its own, placed in clear space by the spec */}
+        {coarse && (panel.series || []).map((s) => (s.phoneLabel ? (
+          <text key={`pl${s.key}`} x={x(s.phoneLabel.x)} y={y(s.phoneLabel.y)} textAnchor={s.phoneLabel.anchor || 'middle'} style={{ ...haloSans(pal, FS.endP, lineColor(s.tier, pal, accent), 600), opacity: entered ? dimOf(s.key) : 0, transition: reduce ? 'opacity 300ms ease' : `opacity ${TM.fast}ms ${EASE} ${Math.round(MA + TM.path * xFrac(x(s.phoneLabel.x)))}ms` }}>{s.phoneLabel.text}</text>
+        ) : null))}
         {geom.notes.map((n, i) => <text key={`nt${i}`} x={n.x} y={n.y} textAnchor={n.nt.anchor || 'middle'} style={{ ...haloSans(pal, FS.note, pal.text3, 500), fontStyle: 'italic', ...fadeAt(n.x, TM.fast, 120) }}>{n.nt.text}</text>)}
 
         {/* crosshair on series hover */}
