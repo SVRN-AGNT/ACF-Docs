@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Phone check (temporary)</title>
+<style>body{margin:0;background:#888;font:12px/1.4 monospace}#row{display:flex;gap:12px;align-items:flex-start}iframe{border:0;display:block;background:#fff}pre{margin:0;padding:8px;background:#fff;white-space:pre-wrap}</style></head><body>
+<div id="row"></div><pre id="out">working</pre>
+<script>
+/* Temporary: shows a page of this site at true phone widths. ?p=path&w=412,360&t=light,dark&s=selector&dy=px&h=880&framed=1&m=1 (measure) &hide=selector */
+(async function(){
+  var q=new URLSearchParams(location.search),out=document.getElementById('out'),row=document.getElementById('row');
+  var g=function(k,d){return q.get(k)||d};
+  var ps=g('p','/').split(','),ws=g('w','412').split(',').map(Number),ts=g('t','light').split(','),h=+g('h','880'),L=[];
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function sel(el){return el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+(typeof el.className==='string'&&el.className?'.'+el.className.trim().split(/\s+/).slice(0,3).join('.'):'')}
+  async function one(p,w,t){
+    var f=document.createElement('iframe');f.style.width=w+'px';f.style.height=h+'px';row.appendChild(f);
+    await new Promise(function(r){f.onload=r;f.src=p+'?theme='+t});
+    var W=f.contentWindow,D=f.contentDocument,R=D.documentElement;
+    if(!q.get('framed'))R.classList.remove('is-framed');
+    await D.fonts.ready;await wait(300);
+    if(q.get('hide'))D.querySelectorAll(q.get('hide')).forEach(function(e){e.style.visibility='hidden'});
+    if(q.get('s')){var el=D.querySelector(q.get('s'));for(var i=0;i<3;i++){W.scrollTo({top:el.getBoundingClientRect().top+W.scrollY-(+g('dy','70')),behavior:'instant'});await wait(250)}}
+    if(q.get('m')){
+      /* walk the page so everything revealed on scroll has been drawn */
+      for(var y=0;y<R.scrollHeight;y+=1500){W.scrollTo({top:y,behavior:'instant'});await wait(25)}
+      await wait(300);W.scrollTo({top:0,behavior:'instant'});
+      W.scrollTo({left:500,top:0,behavior:'instant'});var slid=W.scrollX;W.scrollTo({left:0,top:0,behavior:'instant'});
+      L.push(p+' '+w+': layout '+R.clientWidth+', content '+Math.max(R.scrollWidth,D.body.scrollWidth)+', slides '+slid);
+      if(R.scrollWidth>R.clientWidth||slid>0){var bad=[];D.body.querySelectorAll('*').forEach(function(e){var r=e.getBoundingClientRect();if(r.width&&r.right>R.clientWidth+0.5){
+        for(var a=e.parentElement,c=false;a&&a!==D.body;a=a.parentElement){var o=W.getComputedStyle(a).overflowX;if(o!=='visible'){c=true;break}}
+        if(!c)bad.push(sel(e)+' ['+Math.round(r.left)+'..'+Math.round(r.right)+']')}});L.push('   '+bad.slice(0,14).join('\n   '))}
+      f.remove();
+    }
+    if(q.get('js'))L.push('');
+  }
+  try{for(var p of ps)for(var t of ts)for(var w of ws)await one(p,w,t);out.textContent=L.join('\n')||'ready'}catch(e){out.textContent=L.join('\n')+'\nERROR '+e.message}
+})();
+</script></body></html>
